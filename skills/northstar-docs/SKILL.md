@@ -73,5 +73,7 @@ A changelog fragment is one file per change under `changelog.d/`, named
 [adoption guide](references/adopt.md#record-unreleased-changes-as-fragments)
 has the full rules.
 
-`effigy.toml` wraps the same scripts for projects that use Effigy
-(`effigy skill run northstar-docs/<task>`).
+For projects using Effigy, run `effigy skill run northstar-docs/check-links` to
+check links and `effigy skill run northstar-docs/changelog -- check` to
+validate changelog fragments. When cutting a release, use
+`effigy skill run northstar-docs/changelog -- fold --version <x.y.z>`.
