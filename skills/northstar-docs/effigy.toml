@@ -5,5 +5,15 @@ minimum_effigy_version = "0.13.0"
 alias = "northstar-docs"
 
 [tasks]
-"check-links" = "python3 {skill}/scripts/check-links.py {args}"
-"changelog" = "python3 {skill}/scripts/changelog.py {args}"
+
+[tasks."check-links"]
+run = "python3 {skill}/scripts/check-links.py {args}"
+description = "Check documentation links and frozen path patterns."
+group = "Docs"
+visibility = "public"
+
+[tasks.changelog]
+run = "python3 {skill}/scripts/changelog.py {args}"
+description = "Check changelog fragments or fold them into a release."
+group = "Docs"
+visibility = "public"

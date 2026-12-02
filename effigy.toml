@@ -5,13 +5,53 @@ minimum_effigy_version = "0.13.0"
 alias = "northstar"
 
 [tasks]
-"check:skill-install" = "python3 scripts/check-skill-install.py {args}"
-"check:links" = "python3 skills/northstar-docs/scripts/check-links.py {args}"
-"check:changelog" = "python3 skills/northstar-docs/scripts/changelog.py check {args}"
-"check:shell" = "shellcheck -S warning skills/northstar-docs/scripts/check-links.test.sh skills/northstar-docs/scripts/changelog.test.sh scripts/check-skill-install.test.sh"
-"test:check-links" = "bash skills/northstar-docs/scripts/check-links.test.sh"
-"test:changelog" = "bash skills/northstar-docs/scripts/changelog.test.sh"
-"test:check-skill-install" = "bash scripts/check-skill-install.test.sh"
-"changelog:fold" = "python3 skills/northstar-docs/scripts/changelog.py fold {args}"
-"qa:docs" = [{ task = "check:links" }, { task = "check:changelog" }]
-qa = [{ task = "test:check-links" }, { task = "test:changelog" }, { task = "test:check-skill-install" }, { task = "check:shell" }, { task = "qa:docs" }]
+
+[tasks."check:skill-install"]
+run = "python3 scripts/check-skill-install.py {args}"
+description = "Compare installed skills with their source copies."
+group = "Quality"
+visibility = "public"
+
+[tasks."check:links"]
+run = "python3 skills/northstar-docs/scripts/check-links.py {args}"
+visibility = "internal"
+
+[tasks."check:changelog"]
+run = "python3 skills/northstar-docs/scripts/changelog.py check {args}"
+description = "Check changelog fragments and keep the Unreleased section empty."
+group = "Docs"
+visibility = "public"
+
+[tasks."check:shell"]
+run = "shellcheck -S warning skills/northstar-docs/scripts/check-links.test.sh skills/northstar-docs/scripts/changelog.test.sh scripts/check-skill-install.test.sh"
+visibility = "internal"
+
+[tasks."test:check-links"]
+run = "bash skills/northstar-docs/scripts/check-links.test.sh"
+visibility = "internal"
+
+[tasks."test:changelog"]
+run = "bash skills/northstar-docs/scripts/changelog.test.sh"
+visibility = "internal"
+
+[tasks."test:check-skill-install"]
+run = "bash scripts/check-skill-install.test.sh"
+visibility = "internal"
+
+[tasks."changelog:fold"]
+run = "python3 skills/northstar-docs/scripts/changelog.py fold {args}"
+description = "Fold changelog fragments into a versioned release section."
+group = "Release"
+visibility = "public"
+
+[tasks."qa:docs"]
+run = [{ task = "check:links" }, { task = "check:changelog" }]
+description = "Run documentation link and changelog checks."
+group = "Docs"
+visibility = "public"
+
+[tasks.qa]
+run = [{ task = "test:check-links" }, { task = "test:changelog" }, { task = "test:check-skill-install" }, { task = "check:shell" }, { task = "qa:docs" }]
+description = "Run source self-tests, shell checks, and documentation checks."
+group = "Quality"
+visibility = "public"
