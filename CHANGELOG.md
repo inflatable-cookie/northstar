@@ -5,6 +5,14 @@ fragments in `changelog.d/`, folded into this file when a release is cut.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-03
+
+### Added
+- Add the `reframe` skill for re-anchoring projects whose structure no longer serves their purpose, stress-testing and executing coarse structural changes, and handing off to `level-up`.
+
+### Changed
+- Effigy catalogs now describe and group documented tasks and hide internal checks from the default task list.
+
 ## [0.7.0] - 2026-11-27
 
 ### Changed
