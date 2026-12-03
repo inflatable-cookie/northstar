@@ -7,9 +7,9 @@ need only Python 3.8+ and Git.
 
 ## The skills
 
-- [`reframe`](skills/reframe/SKILL.md) — re-anchor a prototype, messy or
-  dormant project around its real vision, stress-test and execute coarse
-  architectural changes, then run `level-up`.
+- [`reframe`](skills/reframe/SKILL.md) — re-anchor a project whose structure no
+  longer fits its purpose, stress-test and execute coarse structural changes,
+  then hand off to `level-up`.
 - [`level-up`](skills/level-up/SKILL.md) — chain `hill-climb`, `red-pen`,
   `prune-tests`, `zoom-out`, `housekeeping`, a dependency bump, and installed
   language/domain quality skills into repeatable level-up rounds.
