@@ -22,6 +22,9 @@ need only Python 3.8+ and Git.
   or an audit.
 - [`pr-etiquette`](skills/pr-etiquette/SKILL.md) — human-readable PRs,
   reviews and replies with less agent noise, scored out of 10.
+- [`front-door`](skills/front-door/SKILL.md) — product-focused, human-centric
+  `README.md` files that explain what the product is rather than narrating the
+  code.
 - [`take-stock`](skills/take-stock/SKILL.md) — audit what a project holds,
   what's stale, and what depends on it before deciding what to change.
 - [`housekeeping`](skills/housekeeping/SKILL.md) — clean up agent litter:

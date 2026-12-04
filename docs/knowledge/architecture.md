@@ -19,8 +19,9 @@ skills when installed.
 
 Workflow skills are self-contained `SKILL.md` files, except where one has
 separate modes: `pr-etiquette` keeps its review and reply guidance in
-`references/`, so each job loads only its own part. The docs skill also
-ships references, a copy-ready starter and scripts with self-tests.
+`references/`, and `front-door` keeps its review rubric there, so each job
+loads only its own part. The docs skill also ships references, a copy-ready
+starter and scripts with self-tests.
 
 A skill's description loads in every session, so it stays short and names
 only what triggers the skill.

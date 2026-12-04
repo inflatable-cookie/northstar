@@ -13,7 +13,7 @@ that it stays true until a decision changes.
 
 | Surface | Holds |
 | --- | --- |
-| `README.md` | The pitch and getting started: what the project is, how to install, build or use it |
+| `README.md` | The pitch and getting started: what the project is, how to install, build or use it (see `front-door`, if installed) |
 | `AGENTS.md` | Agent orientation: where things live, commands, product rules, guardrails, validation |
 | `docs/README.md` | The entry point to the full docs. Each project decides what it needs to point readers at |
 | `docs/knowledge/` | The why and the depth, with one owning file per topic, indexed in `docs/knowledge/README.md` |
