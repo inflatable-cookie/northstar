@@ -5,6 +5,11 @@ fragments in `changelog.d/`, folded into this file when a release is cut.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-04
+
+### Added
+- Add the `front-door` skill for writing, rewriting, and auditing product-focused, human-centric `README.md` files.
+
 ## [0.8.0] - 2026-12-03
 
 ### Added
