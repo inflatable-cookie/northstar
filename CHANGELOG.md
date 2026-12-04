@@ -5,6 +5,11 @@ fragments in `changelog.d/`, folded into this file when a release is cut.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-04
+
+### Added
+- Add the `floorplan` skill for read-only architecture critiques of crate and package layout, feature interactions, and how structure affects UX.
+
 ## [0.9.0] - 2026-12-04
 
 ### Added
