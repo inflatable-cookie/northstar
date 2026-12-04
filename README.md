@@ -20,6 +20,9 @@ need only Python 3.8+ and Git.
 - [`zoom-out`](skills/zoom-out/SKILL.md) — find and fix narrow fixes and
   workarounds at the constraint they bend around, in triage, change review,
   or an audit.
+- [`floorplan`](skills/floorplan/SKILL.md) — read-only architecture critique
+  of crate and package boundaries, feature interactions, and how structure
+  affects UX.
 - [`pr-etiquette`](skills/pr-etiquette/SKILL.md) — human-readable PRs,
   reviews and replies with less agent noise, scored out of 10.
 - [`front-door`](skills/front-door/SKILL.md) — product-focused, human-centric
