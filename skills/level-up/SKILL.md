@@ -1,22 +1,22 @@
 ---
 name: level-up
-description: Raise a codebase's quality in repeatable rounds that chain hill-climb, housekeeping, red-pen, dependency bumps, prune-tests, zoom-out and installed language quality skills. Use when the operator wants a full quality pass or to level up a codebase.
+description: Raise a codebase's quality in repeatable rounds that chain hill-climb, housekeeping, red-pen, dependency bumps, prune-tests, tune-tests, zoom-out and installed language quality skills. Use when the operator wants a full quality pass or to level up a codebase.
 ---
 
 # Level up
 
 Chain `hill-climb`, `housekeeping`, `red-pen`, a dependency bump,
-`prune-tests`, `zoom-out`, and relevant installed third-party quality skills
-into repeatable rounds. Each round raises the verified quality floor by one
-level without wasting polish on litter, features, tests, or workarounds that
-should be cut or simplified first.
+`prune-tests`, `tune-tests`, `zoom-out`, and relevant installed third-party
+quality skills into repeatable rounds. Each round raises the verified quality
+floor by one level without wasting polish on litter, features, tests, or
+workarounds that should be cut or simplified first.
 
 `level-up` orchestrates the standalone skills rather than repeating their
 rules. `hill-climb` is required for the baseline, target, and re-read loop —
-stop if it is not installed. If `housekeeping`, `red-pen`, `prune-tests`, or
-`zoom-out` is missing, name it and ask the operator whether to skip that phase or stop. Skip
-a phase that doesn't apply to the scope, such as `prune-tests` where there
-are no tests, and say so.
+stop if it is not installed. If `housekeeping`, `red-pen`, `prune-tests`,
+`tune-tests`, or `zoom-out` is missing, name it and ask the operator whether
+to skip that phase or stop. Skip a phase that doesn't apply to the scope, such
+as `prune-tests` and `tune-tests` where there are no tests, and say so.
 
 Work on one branch for the round, and commit each step's batch before the
 next step starts, so every phase can be reviewed and reverted on its own.
@@ -88,46 +88,55 @@ next step starts, so every phase can be reviewed and reverted on its own.
   or raises the floor that a published package's callers must meet.
 - Land compatible bumps as one batch, then each breaking bump (including a
   `0.x` minor) as its own, fixing what it breaks and removing workarounds it
-  made unnecessary. Leave fixes for new lint rules to step 9. Run the suite
+  made unnecessary. Leave fixes for new lint rules to step 10. Run the suite
   after each batch and re-run the audit after the last.
 
 ## 7. Clean the suite (`prune-tests`)
 
 - Run `prune-tests` on the surviving code so dead or implementation-coupled
-  tests are removed before deeper quality edits.
+  tests are removed before tuning the suite or making deeper quality edits.
 
-## 8. Replace band-aids and workarounds (`zoom-out`)
+## 8. Tune the suite (`tune-tests`)
+
+- Run `tune-tests` on the surviving suite so slow tests, serial bottlenecks,
+  over-built dependency features, disk churn, and scratch waste are fixed
+  before the remaining passes run the suite repeatedly.
+- Pause for operator approval on any test-contract changes it flags.
+
+## 9. Replace band-aids and workarounds (`zoom-out`)
 
 - Run `zoom-out` in audit mode with fixes on the scope, so workarounds are
   fixed at the owning constraint before idiomatic polishing.
 - Pause for operator approval on its Propose items.
 
-## 9. Language and domain quality pass
+## 10. Language and domain quality pass
 
 - If the operator approved adding or tightening static quality gates in step
   1, wire them up first. They wait until now so lint churn isn't spent on code
-  that steps 4–8 cut or restructure.
+  that steps 4–9 cut or restructure.
 - Run each confirmed third-party quality skill from step 1 against the
   matching parts of the scope.
 - Apply fixes in focused batches and run targeted checks after each batch.
   Skip this step if no static gate updates or third-party skills were selected.
 
-## 10. Close the gap and re-rate (`hill-climb`)
+## 11. Close the gap and re-rate (`hill-climb`)
 
 - Re-check which verified findings from the baseline still apply after steps
-  4–9, and fix what still holds any part or integration below the round
+  4–10, and fix what still holds any part or integration below the round
   target.
+- If steps 9–10 changed fixtures, manifests, or test-runner settings, refresh
+  the affected `tune-tests` measurements before reporting the round.
 - If earlier steps removed, split or merged parts, update the part map first.
 - Run a fresh, unanchored `hill-climb` re-read to verify the new floor.
 
-## 11. Repeat or finish
+## 12. Repeat or finish
 
 - If the verified floor is below the operator's target (or they ask for
-  another step up), start the next round using step 10's fresh re-read as its
+  another step up), start the next round using step 11's fresh re-read as its
   baseline — don't run a second baseline assessment.
   - On follow-up rounds, skip `housekeeping`, `red-pen`, the dependency
-    bump, `prune-tests`, and `zoom-out` unless the higher target or recent
-    changes warrant re-running them; ask if unsure.
+    bump, `prune-tests`, `tune-tests`, and `zoom-out` unless the higher target
+    or recent changes warrant re-running them; ask if unsure.
   - Reuse the confirmed third-party skill list unless the scope changed.
 - Stop when every part and integration meet the target, the operator stops, or
   a round does not raise the floor.
@@ -140,8 +149,9 @@ Give the operator:
 - the scorecard per round (each part, integration, and how the verified floor
   moved);
 - litter removed (`housekeeping`), cuts and simplifications landed
-  (`red-pen`), test counts and coverage delta (`prune-tests`), workarounds
-  fixed, contained or deferred (`zoom-out`), static quality gates added or
+  (`red-pen`), test counts and coverage delta (`prune-tests`), test timing
+  and build/I/O footprint improvements (`tune-tests`), workarounds fixed,
+  contained or deferred (`zoom-out`), static quality gates added or
   tightened, and which third-party skills ran and what they changed;
 - dependencies bumped, pins kept with their reasons, and advisories resolved
   or still open;
