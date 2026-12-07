@@ -5,6 +5,11 @@ fragments in `changelog.d/`, folded into this file when a release is cut.
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-07
+
+### Changed
+- Tighten `tune-tests` with field-tested disk attribution (splitting test writes, build writes, and host activity), cross-command feature-set alignment, sparse-volume write-measurement caveats, and real-disk guidance for volume-sensitive tests.
+
 ## [0.11.0] - 2026-12-07
 
 ### Added
