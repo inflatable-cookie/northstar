@@ -21,10 +21,16 @@ leave it for `prune-tests` rather than optimising dead weight.
   - **Parallelism:** local and CI worker budgets and any blanket serialisation
     flags (`--test-threads=1`, `--runInBand`, `-p 1`, `#[serial]`, or
     equivalent).
-  - **Build and disk footprint:** resolved dependency graph and manifest
-    feature sets, `dev-dependencies`, number of test binaries, and disk
-    impact — distinguishing bytes written during a run, peak scratch size,
-    and files left behind (including gitignored artefacts).
+  - **Build and disk footprint:** attribute disk writes before tuning so you
+    know whether the suite is actually the culprit, splitting test/fixture
+    writes, compiler/build writes, and other host activity (using per-process
+    disk I/O counters, or pointing `TMPDIR` at a throwaway sparse image/volume
+    and reading its write counter before and after — note that attached disk
+    images often ignore ownership, which can make permission-checking tests
+    fail from the measurement setup rather than a regression). Record the
+    resolved dependency graph, manifest and command feature sets,
+    `dev-dependencies`, number of test binaries, bytes written, peak scratch
+    size, and files left behind (including gitignored artefacts).
 
 ## 2. Find bottlenecks
 
@@ -39,11 +45,13 @@ Focus on what the baseline actually shows:
   directory mutations, hardcoded ports or fixed temp paths, shared database
   files, and blanket serial flags kept long after the conflict was fixed.
 - **Over-building and feature bloat:** mismatched or wide feature sets across
-  workspace packages and `dev-dependencies` that compile crates twice or pull
-  in large optional subtrees (`full`, extra TLS/compression/ICU/regex stacks);
-  heavy test-only dependencies replaceable by stdlib or a small helper; many
-  small integration-test crates or binaries (such as separate `tests/*.rs`
-  files in Rust) that each link independently.
+  workspace packages, `dev-dependencies`, or sibling commands sharing a build
+  directory (such as `clippy --all-features` versus `test` or selectors with
+  different `-p` package sets) that compile crates in multiple variants or
+  pull in large optional subtrees (`full`, extra TLS/compression/ICU/regex
+  stacks); heavy test-only dependencies replaceable by stdlib or a small
+  helper; many small integration-test crates or binaries (such as separate
+  `tests/*.rs` files in Rust) that each link independently.
 - **Drive churn:** disk-backed databases, temp files, or copied fixture trees
   where in-memory stores (`:memory:` SQLite, byte buffers, virtual
   filesystems) or reading immutable fixtures in place test the same behaviour;
@@ -83,13 +91,18 @@ Preserve every failure mode each test guards:
   resources that genuinely cannot be isolated.
 - Consolidate dependency feature sets carefully: inspect the resolved
   dependency graph per affected build, preserve intentional feature
-  differences rather than enabling the union everywhere, drop unneeded
-  `default-features`, and review lockfile diffs. When merging fragmented
-  integration-test binaries, check that tests previously isolated by process
-  boundaries do not now share process state.
-- Keep non-filesystem tests in memory, read immutable fixtures in place, and
-  scope every temp directory to its test's lifetime so nothing leaks or
-  writes to the workspace.
+  differences rather than enabling the union everywhere, align feature flags
+  and package sets across sibling commands sharing a build directory (or use
+  a workspace-hack crate where the toolchain doesn't unify features), drop
+  unneeded `default-features`, and review lockfile diffs. When merging
+  fragmented integration-test binaries, check that tests previously isolated
+  by process boundaries do not now share process state.
+- Keep non-filesystem tests in memory, read immutable fixtures in place,
+  respect the harness-provided `TMPDIR`, and scope every temp directory to
+  its test's lifetime so nothing leaks or writes to the workspace. Expect
+  tests that check real volume properties (free-space reserves, ownership,
+  permissions, sticky or non-writable ancestors, symlinked paths) to need
+  real disk rather than a RAM disk or attached image.
 
 ## 4. Verify
 
