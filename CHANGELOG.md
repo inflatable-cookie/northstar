@@ -5,6 +5,11 @@ fragments in `changelog.d/`, folded into this file when a release is cut.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-07
+
+### Added
+- Add the `tune-tests` skill for making test suites fast, parallel, and light on builds, disk I/O, and scratch without weakening coverage, and wire it into `level-up` after `prune-tests`.
+
 ## [0.10.0] - 2026-12-04
 
 ### Added
