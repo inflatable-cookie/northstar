@@ -11,8 +11,8 @@ need only Python 3.8+ and Git.
   longer fits its purpose, stress-test and execute coarse structural changes,
   then hand off to `level-up`.
 - [`level-up`](skills/level-up/SKILL.md) — chain `hill-climb`, `red-pen`,
-  `prune-tests`, `zoom-out`, `housekeeping`, a dependency bump, and installed
-  language/domain quality skills into repeatable level-up rounds.
+  `prune-tests`, `tune-tests`, `zoom-out`, `housekeeping`, a dependency bump,
+  and installed language/domain quality skills into repeatable level-up rounds.
 - [`hill-climb`](skills/hill-climb/SKILL.md) — assess quality or improve a
   codebase, crate, or docs set to a target score.
 - [`red-pen`](skills/red-pen/SKILL.md) — review a product or tool for
@@ -39,6 +39,9 @@ need only Python 3.8+ and Git.
   milestone QA against a pinned default-branch SHA from an isolated checkout.
 - [`prune-tests`](skills/prune-tests/SKILL.md) — keep only tests anchored to
   intended behaviour.
+- [`tune-tests`](skills/tune-tests/SKILL.md) — make a test suite fast,
+  parallel, and light on builds, disk I/O, and scratch without weakening
+  coverage.
 - [`atlas`](skills/atlas/SKILL.md) — step back and shape a project's
   long-horizon direction.
 - [`northstar-docs`](skills/northstar-docs/SKILL.md) — a lightweight, static
