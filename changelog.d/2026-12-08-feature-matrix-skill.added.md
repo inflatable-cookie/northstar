@@ -1,0 +1,1 @@
+Add the `feature-matrix` skill for building a pinned-SHA capability matrix and inputs register from code, docs, and deploy config, with validated programmatic CSV/Markdown outputs, optional independent review, a launch blind-spot checklist, and optional scope partitioning for `compass`.

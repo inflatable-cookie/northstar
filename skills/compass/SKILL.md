@@ -38,7 +38,10 @@ area since then.
   cut a release (even without a recent `level-up` or standing gate).
 - **Targeted standalone skill** when one bottleneck dominates:
   - accumulated branches, worktrees, or stray litter → `housekeeping`
-  - lost track of what's there, stale, or depended on → `take-stock`
+  - lost track of what exists, what's stale, or what depends on it →
+    `take-stock`
+  - mapping capabilities, implementation evidence, and beta/launch readiness →
+    `feature-matrix`
   - unsettled long-horizon direction → `atlas`
   - unexplained bug, regression, or flaky failure → `root-cause`
   - stacked workarounds around an owned constraint → `zoom-out`
@@ -65,6 +68,8 @@ area since then.
 
 When two standalone skills pair naturally (such as `prune-tests` then
 `tune-tests`, or `take-stock` then `housekeeping`), name the order and why.
+When a `feature-matrix` proposes subsystem scopes, `compass` can route one
+approved scope at a time under its normal approval rule.
 
 ## Report
 

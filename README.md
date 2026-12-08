@@ -29,6 +29,9 @@ with `tune-tests`, and when a proven bug traces to an owned constraint,
 - [`take-stock`](skills/take-stock/SKILL.md) — read-only inventory of what a
   project holds, what's stale, and what depends on it before deciding what to
   change.
+- [`feature-matrix`](skills/feature-matrix/SKILL.md) — pinned-SHA capability
+  matrix and inputs register built from code, docs, and deploy config, with
+  validated CSV/Markdown outputs and optional scopes for `compass`.
 - [`atlas`](skills/atlas/SKILL.md) — step back and shape a project's
   long-horizon direction.
 - [`floorplan`](skills/floorplan/SKILL.md) — read-only architecture critique
