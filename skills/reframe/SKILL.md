@@ -46,10 +46,12 @@ explicit operator confirmation at each gate.
 ## 3. Design the target shape and transition plan
 
 - Step back from the current implementation and design the target shape that
-  fits the confirmed vision. Think big rather than patching around prototype
-  scars — consider architectural boundaries, splitting out reusable libraries
-  or packages, rethinking functionality and UX, and replacing stale
-  dependencies, tooling, or methodology.
+  fits the confirmed vision. Reuse any recent `floorplan` critique (or run
+  `floorplan`, if installed, when boundary friction isn't yet mapped). Think
+  big rather than patching around prototype scars — consider architectural
+  boundaries, splitting out reusable libraries or packages, rethinking
+  functionality and UX, and replacing stale dependencies, tooling, or
+  methodology.
 - Keep ambition honest: for each proposed structural change, name the confirmed
   outcome it enables, the smaller viable option, the callers or data it
   affects, and the check that proves the milestone works.

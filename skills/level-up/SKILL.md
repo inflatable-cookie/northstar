@@ -1,25 +1,30 @@
 ---
 name: level-up
-description: Raise a codebase's quality in repeatable rounds that chain hill-climb, housekeeping, red-pen, dependency bumps, prune-tests, tune-tests, zoom-out and installed language quality skills. Use when the operator wants a full quality pass or to level up a codebase.
+description: Raise a codebase's quality in repeatable rounds that chain hill-climb, housekeeping, red-pen, bump-deps, prune-tests, tune-tests, zoom-out and installed language quality skills. Use when the operator wants a full quality pass or to level up a codebase.
 ---
 
 # Level up
 
-Chain `hill-climb`, `housekeeping`, `red-pen`, a dependency bump,
-`prune-tests`, `tune-tests`, `zoom-out`, and relevant installed third-party
-quality skills into repeatable rounds. Each round raises the verified quality
-floor by one level without wasting polish on litter, features, tests, or
-workarounds that should be cut or simplified first.
+Chain `hill-climb`, `housekeeping`, `red-pen`, `bump-deps`, `prune-tests`,
+`tune-tests`, `zoom-out`, and relevant installed third-party quality skills into
+repeatable rounds. Each round raises the verified quality floor by one level
+without wasting polish on litter, features, tests, or workarounds that should
+be cut or simplified first.
 
 `level-up` orchestrates the standalone skills rather than repeating their
 rules. `hill-climb` is required for the baseline, target, and re-read loop —
-stop if it is not installed. If `housekeeping`, `red-pen`, `prune-tests`,
-`tune-tests`, or `zoom-out` is missing, name it and ask the operator whether
-to skip that phase or stop. Skip a phase that doesn't apply to the scope, such
-as `prune-tests` and `tune-tests` where there are no tests, and say so.
+stop if it is not installed. Skip phases that don't apply to the scope first
+(such as `bump-deps` where it owns no manifests, or `prune-tests` and
+`tune-tests` where there are no tests) and say so. If an applicable phase's
+skill (`housekeeping`, `red-pen`, `bump-deps`, `prune-tests`, `tune-tests`,
+or `zoom-out`) is not installed, include whether to skip it or stop in step
+1's opening confirmation.
 
 Work on one branch for the round, and commit each step's batch before the
 next step starts, so every phase can be reviewed and reverted on its own.
+Whenever a batch changes public behaviour or surfaces, update `README.md` and
+the owning docs in that same batch (`front-door` and `northstar-docs`, if
+installed).
 
 ## 1. Scope and discover skills
 
@@ -35,11 +40,12 @@ next step starts, so every phase can be reviewed and reverted on its own.
 - Check whether the scope already has strict static quality gates for its
   languages (compiler strictness, linter, formatter) matching any confirmed
   language skills or repo conventions.
-- Run the `housekeeping` inventory on the scope, so its items that need a
-  name can join the confirmation below.
-- Confirm the scope, target, proposed third-party skills (or that none
-  matched), any missing or loose gates, and the housekeeping picks with the
-  operator in one message before the baseline.
+- If `housekeeping` is installed and applies to the scope, run its inventory
+  so items that need a name can join the confirmation below.
+- Confirm the scope, target, any missing applicable Northstar skills,
+  proposed third-party skills (or that none matched), any missing or loose
+  gates, and the housekeeping picks with the operator in one message before
+  the baseline.
 
 ## 2. Clear litter (`housekeeping`)
 
@@ -69,27 +75,11 @@ next step starts, so every phase can be reviewed and reverted on its own.
   correctness batch before later steps change the code. Skip if the suite is
   green and no verified bugs remain.
 
-## 6. Bump dependencies
+## 6. Bump dependencies (`bump-deps`)
 
-- Work on the manifests and lockfiles the scope owns, and skip this step if
-  it owns none. In a workspace, bump only the scope's dependencies and test
-  every member a shared lockfile change touches.
-- Audit with the ecosystem's advisory tooling, such as `cargo deny`,
-  `npm audit` or `pip-audit`, for vulnerable, deprecated, unmaintained or
-  yanked dependencies. Where the tool reports only vulnerabilities, check
-  registry metadata for the rest.
-- Upgrade each dependency, including dev dependencies, to its latest safe
-  version: a non-prerelease at least two weeks old with no open advisory. A
-  fix for an open vulnerability or yanked release may be newer; say so in
-  the report. Keep a pin whose reason is recorded.
-- In one message, ask the operator about advisories a bump can't fix (each
-  with a recommended replacement or mitigation) and any bump that needs a
-  migration outside the scope, raises the toolchain or runtime requirement,
-  or raises the floor that a published package's callers must meet.
-- Land compatible bumps as one batch, then each breaking bump (including a
-  `0.x` minor) as its own, fixing what it breaks and removing workarounds it
-  made unnecessary. Leave fixes for new lint rules to step 10. Run the suite
-  after each batch and re-run the audit after the last.
+- Run `bump-deps` on the manifests and lockfiles the scope owns, pausing for
+  operator approval on the exceptions it flags. Leave fixes for new lint rules
+  to step 10.
 
 ## 7. Clean the suite (`prune-tests`)
 
@@ -134,9 +124,9 @@ next step starts, so every phase can be reviewed and reverted on its own.
 - If the verified floor is below the operator's target (or they ask for
   another step up), start the next round using step 11's fresh re-read as its
   baseline — don't run a second baseline assessment.
-  - On follow-up rounds, skip `housekeeping`, `red-pen`, the dependency
-    bump, `prune-tests`, `tune-tests`, and `zoom-out` unless the higher target
-    or recent changes warrant re-running them; ask if unsure.
+  - On follow-up rounds, skip `housekeeping`, `red-pen`, `bump-deps`,
+    `prune-tests`, `tune-tests`, and `zoom-out` unless the higher target or
+    recent changes warrant re-running them; ask if unsure.
   - Reuse the confirmed third-party skill list unless the scope changed.
 - Stop when every part and integration meet the target, the operator stops, or
   a round does not raise the floor.

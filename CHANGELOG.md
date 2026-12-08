@@ -125,4 +125,3 @@ fragments in `changelog.d/`, folded into this file when a release is cut.
 - Retired concepts: `docs/knowledge/retired.toml`, the `retired-concepts` check and its catalog task. Agents reimplementing retired ideas proved rare enough not to justify the check. `check-links` takes frozen paths from `--frozen` only.
 - The `northstar-ui` module and its build, review, brief and design-guidance references. Use a maintained design skill, such as Impeccable.
 - Language-quality packages (2026-11-18): the package host, lifecycle, registry, schemas, fixtures, route checks and the `language-quality-pack` contract. Consumer repositories drop their quality profiles and `northstar:*-quality` AGENTS.md blocks. Use a maintained language skill instead, such as BeautifulRust for Rust.
-

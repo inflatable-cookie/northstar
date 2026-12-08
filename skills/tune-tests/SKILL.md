@@ -8,7 +8,7 @@ description: Make a test suite fast, parallel, and light on builds, disk I/O, an
 Make a test suite fast, parallel, and cheap on builds, disk I/O, and scratch
 space without weakening what it guards. Every change must preserve behaviour
 coverage and determinism. If a test guards nothing or is coupled to internals,
-leave it for `prune-tests` rather than optimising dead weight.
+leave it for `prune-tests` (if installed) rather than optimising dead weight.
 
 ## 1. Baseline
 
