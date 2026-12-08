@@ -1,1 +1,0 @@
-Configure `[release]` and `[release.gates]` in `effigy.toml` (raising `minimum_effigy_version` to `0.15.0`) and update `docs/knowledge/contracts/release.md` to run Northstar releases through `effigy release`.
