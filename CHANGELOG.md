@@ -5,6 +5,11 @@ fragments in `changelog.d/`, folded into this file when a release is cut.
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-08
+
+### Added
+- Add the `feature-matrix` skill for building a pinned-SHA capability matrix and inputs register from code, docs, and deploy config, with validated programmatic CSV/Markdown outputs, optional independent review, a launch blind-spot checklist, and optional scope partitioning for `compass`.
+
 ## [0.12.0] - 2026-12-08
 
 ### Added
