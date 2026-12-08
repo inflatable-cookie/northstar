@@ -1,5 +1,5 @@
 [manifest]
-minimum_effigy_version = "0.13.0"
+minimum_effigy_version = "0.15.0"
 
 [catalog]
 alias = "northstar"
@@ -55,3 +55,11 @@ run = [{ task = "test:check-links" }, { task = "test:changelog" }, { task = "tes
 description = "Run source self-tests, shell checks, and documentation checks."
 group = "Quality"
 visibility = "public"
+
+[release]
+version-file = "VERSION"
+changelog = "CHANGELOG.md"
+tag-format = "v{version}"
+
+[release.gates]
+qa = "effigy qa"

@@ -16,13 +16,15 @@ start.
 ## Modes
 
 - **Triage**, before planning or writing a fix for a bug, blocker, or stuck
-  state transition. Read the surrounding code and recent history for the
-  affected flow, and trace the failure down to the owning invariant rather
-  than stopping at the failing call site. Take a narrow fix only for a
-  genuinely isolated local bug (a typo, wrong bound, or single-site logic
-  error with no surrounding workarounds), or an urgent stopgap the operator
-  approves with the real fix recorded alongside it. Otherwise scope the task
-  at the owning constraint, including the band-aids it supersedes.
+  state transition whose mechanism is understood (if the failure's cause isn't
+  yet proven, start with `root-cause`, if installed). Read the surrounding
+  code and recent history for the affected flow, and trace the failure down to
+  the owning invariant rather than stopping at the failing call site. Take a
+  narrow fix only for a genuinely isolated local bug (a typo, wrong bound, or
+  single-site logic error with no surrounding workarounds), or an urgent
+  stopgap the operator approves with the real fix recorded alongside it.
+  Otherwise scope the task at the owning constraint, including the band-aids
+  it supersedes.
 - **Review a change**, before a diff lands. Check it for the signals below and
   notice what it avoided touching to stay small. Judge each lead as below; ask
   for Fix verdicts now, before other code depends on the bend, and a proposal
@@ -85,7 +87,8 @@ Give one verdict per constraint:
   changing public APIs, persisted data, or shared state models.
 - **Propose** when the straight fix has a wide blast radius or changes a
   shared model, state transition, public behaviour, or an owned contract.
-  Pause for operator approval.
+  Pause for operator approval; if several bends point to a misshapen crate or
+  package boundary, recommend `floorplan` (if installed).
 - **Contain** when the constraint is external (or a frozen owned contract).
   Keep the workaround in one place with why it exists, an upstream link if
   any, and when it can go; leave it alone if already contained.

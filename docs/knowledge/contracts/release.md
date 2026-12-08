@@ -2,8 +2,8 @@
 
 A release is an annotated Git tag, `v<x.y.z>`, on a `main` commit whose
 `VERSION` and `CHANGELOG.md` name that version. Versions follow semantic
-versioning. Northstar has no CI and nothing to publish, so it doesn't use
-Effigy's release pipeline. Between releases, skills install from `main`.
+versioning. Releases run through Effigy's release pipeline (`[release]` in
+`effigy.toml`). Between releases, skills install from `main`.
 
 Northstar records unreleased changes as changelog fragments; the convention
 and adoption steps are the skill's
@@ -18,16 +18,22 @@ user-visible contracts are preserved by default.
 
 ## Steps
 
-1. Merge to `main` with `effigy qa` passing.
-2. In a release PR, set `VERSION` and fold the changelog:
-   `effigy changelog:fold --version <x.y.z> --date <YYYY-MM-DD>`. Commit
-   `VERSION`, `CHANGELOG.md` and the removed fragments together.
-3. On the merged `main` commit, verify that `VERSION` and the new changelog
-   heading agree. Tag that commit and push the tag:
-   `git tag -a v<x.y.z> <verified-commit> -m "Northstar <x.y.z>"`, then
-   `git push origin v<x.y.z>`. Create a GitHub release from the tag with the
-   version's changelog section as its notes.
-4. From a checkout of the new tag, update the skills you use with
+1. Merge all release changes to `main` so the working tree is clean on `main`.
+2. Preview the release with `effigy release --plan`.
+3. Run `effigy release run`. Effigy validates the tree and `changelog.d/`
+   fragments, prepares the release commit (`VERSION`, `CHANGELOG.md`, and
+   removed fragments), runs the `qa` certify gate, creates and pushes the
+   annotated `v<x.y.z>` tag, and pushes the release commit directly to `main`.
+   If closeout fails after the tag is published, recover with
+   `effigy release receipt` and `effigy release resume <run>` rather than
+   re-running blind. (For a `0.x` minor bump that needs an explicit version
+   override until `effigy release run --version` lands: set `VERSION`, run
+   `effigy changelog:fold --version <x.y.z> --date <YYYY-MM-DD>`, run
+   `effigy qa`, merge to `main`, verify that `VERSION` and the new changelog
+   heading agree, then create and push the annotated `v<x.y.z>` tag.)
+4. Create a GitHub release from the `v<x.y.z>` tag with the version's
+   changelog section as its notes.
+5. From the tagged checkout, update installed skills with
    `npx skills add . -g` (see [README.md](../../../README.md#install)).
    Remove any skills retired by the release with `npx skills remove <skill> -g`.
 

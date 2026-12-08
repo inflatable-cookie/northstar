@@ -1,6 +1,6 @@
 ---
 name: floorplan
-description: Critique whether a project's crate, package, module, or cross-repo boundaries fit its product behaviour, feature interactions, and UX. Use when questioning how a codebase or set of connected repositories is laid out or how its structure affects users and callers.
+description: Read-only critique of whether a project's crate, package, module, or cross-repo boundaries fit its product behaviour, feature interactions, and UX. Use when questioning how a codebase or set of connected repositories is laid out or how its structure affects users and callers.
 ---
 
 # Floorplan
@@ -78,6 +78,8 @@ Structure the report:
 1. **Overall verdict** on the project's shape: fits well, localized structural
    friction, or the overall layout fights the product's purpose (recommend
    handing off to `reframe`, if installed, instead of patching around it).
+   When a finding is really about overbuilt features or localized workarounds
+   within a sound layout, point to `red-pen` or `zoom-out` (if installed).
 2. **Compact boundary map** only when it clarifies the traces.
 3. **Findings ordered by leverage** (highest UX or maintenance friction
    removed first): trace and evidence, consequence, verdict, concrete next

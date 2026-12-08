@@ -32,7 +32,8 @@ project has none.
 Give one verdict per item with a short reason. Mark provisional verdicts
 and say what would settle them. Lead with the changes that would save the
 most effort or friction, and call out any migration or compatibility cost.
-The default deliverable is a review. When the operator asks for
-implementation, check migration and compatibility impact before breaking
-callers, remove the cut item's docs, tests and config in the same change, and
-land cuts in focused commits.
+The default deliverable is a review. When a problem is really about package
+or module boundaries rather than overbuilt features, point to `floorplan` (if
+installed). When the operator asks for implementation, check migration and
+compatibility impact before breaking callers, remove the cut item's docs,
+tests and config in the same change, and land cuts in focused commits.

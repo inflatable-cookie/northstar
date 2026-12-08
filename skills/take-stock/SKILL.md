@@ -1,6 +1,6 @@
 ---
 name: take-stock
-description: Inventory what a repository or set of repositories holds, what's stale and what depends on it, before tidying or changing direction. Use when the operator has lost track of a project or asks what's there now.
+description: Read-only inventory of what a repository or set of repositories holds, what's stale, and what depends on it. Use when the operator has lost track of a project or asks what's there now before deciding whether to clean up, reframe, or retire it.
 ---
 
 # Take stock
@@ -63,5 +63,5 @@ Keep it short enough to decide from:
 - recommendations ranked by value, each with its blast radius;
 - the questions only the operator can answer.
 
-Then stop. Cuts, refactors, quality passes and changes of direction wait
-for the operator's ruling.
+Then stop. Cuts, refactors, quality passes, cleanup (`housekeeping`, if
+installed), and changes of direction wait for the operator's ruling.
