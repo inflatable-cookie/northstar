@@ -1,1 +1,0 @@
-Tighten cross-skill handoffs (`reframe` with `floorplan`, `floorplan`/`red-pen`/`zoom-out` boundaries, `root-cause` with `zoom-out`, `take-stock` with `housekeeping`, and `level-up` docs/README updates), clarify `floorplan` and `take-stock` trigger descriptions, and group the skill list in `README.md`.

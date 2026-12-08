@@ -5,6 +5,15 @@ fragments in `changelog.d/`, folded into this file when a release is cut.
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-08
+
+### Added
+- Add `compass` (read-only router recommending which Northstar skill to run now), `bump-deps` (extracted from `level-up` step 6 for standalone dependency auditing and safe upgrades — existing `level-up` users who install selected skills will need `bump-deps` for step 6), `root-cause` (reproduce, isolate, and prove a bug's cause before editing code), `security-pass` (defensive code-level security review of trust boundaries, permissions, and secret hygiene), and `light-speed` (stretch-target performance optimisation push against benchmarks).
+
+### Changed
+- Configure `[release]` and `[release.gates]` in `effigy.toml` (raising `minimum_effigy_version` to `0.15.0`) and update `docs/knowledge/contracts/release.md` to run Northstar releases through `effigy release`.
+- Tighten cross-skill handoffs (`reframe` with `floorplan`, `floorplan`/`red-pen`/`zoom-out` boundaries, `root-cause` with `zoom-out`, `take-stock` with `housekeeping`, and `level-up` docs/README updates), clarify `floorplan` and `take-stock` trigger descriptions, and group the skill list in `README.md`.
+
 ## [0.11.1] - 2026-12-07
 
 ### Changed
