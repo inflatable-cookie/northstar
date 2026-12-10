@@ -5,6 +5,11 @@ fragments in `changelog.d/`, folded into this file when a release is cut.
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-10
+
+### Changed
+- Make `feature-matrix` a required part of `compass`, so `compass` grounds project routing in a current `feature-matrix` and recommends the next skill per approved subsystem scope rather than routing whole repositories without a capability map. Existing `compass` users who install selected skills will need `feature-matrix` installed as well.
+
 ## [0.13.0] - 2026-12-08
 
 ### Added
