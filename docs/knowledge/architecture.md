@@ -2,8 +2,9 @@
 
 Northstar is a repository of skills plus one harness snippet. Each skill is a
 folder under `skills/` with a `SKILL.md`. Standalone skills do not depend on
-one another; composite skills such as `level-up` and `reframe` compose other
-skills when installed.
+one another; composite skills (`compass`, `level-up`, and `reframe`) compose
+other skills, and some require a specific companion (`compass` requires
+`feature-matrix`; `level-up` requires `hill-climb`).
 
 ## Repository shape
 

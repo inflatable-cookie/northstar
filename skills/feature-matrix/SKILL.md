@@ -117,18 +117,17 @@ Never hand-edit CSV rows or hand-maintain summary counts.
 - Auto-compute every Markdown summary table and count directly from the
   validated CSV so prose and data cannot drift.
 
-## 5. Optional handoff to `compass`
+## 5. Optional scope proposals for `compass`
 
-When the inventory is meant to drive follow-up audits:
+When the inventory is meant to drive follow-up audits (or when invoked by
+`compass`):
 
 - Partition domains into coherent subsystem scopes sized to the repository
   (typically 6–10 for a full product, fewer for a small repo) — never per
   feature row or once across a large monorepo.
 - List each proposed scope with its row IDs or paths, priority wave, and
-  rationale, then stop for operator sign-off.
-- Once approved, run `compass` (if installed) per scope under its own
-  approval rule, pacing follow-up work in small batches (such as 2 scopes at a
-  time) and tracking any cross-cutting intake in the project's task system.
+  rationale, then stop. `compass` owns scope approval, batch pacing, task
+  tracking, and routing from there.
 
 ## Report
 

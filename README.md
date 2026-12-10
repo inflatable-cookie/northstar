@@ -15,8 +15,10 @@ with `tune-tests`, and when a proven bug traces to an owned constraint,
 
 ### Orchestrators
 
-- [`compass`](skills/compass/SKILL.md) — read-only router that assesses a
-  repository and its prior Northstar runs to recommend which skill to run now.
+- [`compass`](skills/compass/SKILL.md) — read-only router that requires
+  `feature-matrix` to break a repository into capabilities and subsystem
+  scopes, assesses visible Northstar runs, and recommends which skill to run
+  next per scope.
 - [`reframe`](skills/reframe/SKILL.md) — re-anchor a project whose structure no
   longer fits its purpose, stress-test and execute coarse structural changes,
   then hand off to `level-up`.
@@ -95,6 +97,8 @@ npx skills add inflatable-cookie/northstar
 
 This walks you through picking which skills to install, which harnesses to
 wire them into, and whether to install globally or in the current project.
+If installing selectively, include required dependencies (`compass` requires
+`feature-matrix`; `level-up` requires `hill-climb`).
 
 Useful flags:
 
